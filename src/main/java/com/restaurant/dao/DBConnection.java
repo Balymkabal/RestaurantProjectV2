@@ -28,7 +28,7 @@ public class DBConnection {
 
                 connection = DriverManager.getConnection(url, user, password);
 
-                System.out.println("✅ Database connected!");
+                System.out.println(" Database connected!");
 
             }
 

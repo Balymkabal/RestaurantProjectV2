@@ -1,15 +1,44 @@
 package com.restaurant.dao;
 
+import javax.swing.table.DefaultTableModel;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
 public class MenuDAO {
 
-    // добавить блюдо
-    public void addMenuItem(String name, double price) {
+    public DefaultTableModel getMenuTableModel() {
+
+        DefaultTableModel model =
+                new DefaultTableModel(new String[]{"ID", "Name", "Price"}, 0);
+
         try {
 
+            Connection conn = DBConnection.getConnection();
+
+            String sql = "SELECT * FROM menu";
+
+            var rs = conn.prepareStatement(sql).executeQuery();
+
+            while (rs.next()) {
+
+                model.addRow(new Object[]{
+                        rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getDouble("price")
+                });
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return model;
+    }
+    // добавить блюдо
+    public void addMenu(String name, double price) {
+
+        try {
             Connection conn = DBConnection.getConnection();
 
             String sql = "INSERT INTO menu(name, price) VALUES (?, ?)";
@@ -20,7 +49,40 @@ public class MenuDAO {
 
             ps.executeUpdate();
 
-            System.out.println("🍽 Menu item added!");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    public void updateMenu(int id, String name, double price) {
+
+        try {
+            Connection conn = DBConnection.getConnection();
+
+            String sql = "UPDATE menu SET name=?, price=? WHERE id=?";
+
+            PreparedStatement ps = conn.prepareStatement(sql);
+
+            ps.setString(1, name);
+            ps.setDouble(2, price);
+            ps.setInt(3, id);
+
+            ps.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    public void deleteMenu(int id) {
+
+        try {
+            Connection conn = DBConnection.getConnection();
+
+            String sql = "DELETE FROM menu WHERE id=?";
+
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1, id);
+
+            ps.executeUpdate();
 
         } catch (Exception e) {
             e.printStackTrace();

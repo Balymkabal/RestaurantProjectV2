@@ -11,7 +11,7 @@ public class Server {
         try {
 
             ServerSocket server = new ServerSocket(5000);
-            System.out.println("🍳 Kitchen Server started...");
+            System.out.println(" Kitchen Server started...");
 
             while (true) {
                 Socket socket = server.accept();
@@ -22,12 +22,12 @@ public class Server {
 
                 String order = reader.readLine();
 
-                System.out.println("📦 Received order: " + order);
+                System.out.println(" Received order: " + order);
 
-                System.out.println("🍳 Cooking " + order + "...");
+                System.out.println(" Cooking " + order + "...");
                 Thread.sleep(3000);
 
-                System.out.println("✅ Ready: " + order);
+                System.out.println(" Ready: " + order);
 
                 socket.close();
             }
